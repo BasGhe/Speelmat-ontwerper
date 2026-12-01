@@ -1178,7 +1178,7 @@ const r2=v=>Math.round((v+1e-9)*100)/100;
  // WhatsApp-nummer met landcode, zonder + of 0, bv. "32471234567". Leeg = klant kiest zelf het contact.
  const WA_NR="";
  // Formulierdienst (Web3Forms of Formspree). Web3Forms: url "https://api.web3forms.com/submit" + key = je access key. Formspree: url = je endpoint, key leeg.
- const FORM={url:"",key:""};
+ const FORM={url:"https://api.web3forms.com/submit",key:"37655fe9-fd91-4db3-87d9-b26b4e2e69e1"};
  const showFb=()=>{const c=designCode();$("sCode").value=c;$("sFb").hidden=false;const nm=$("sNaam").value.trim();$("sWa").href="https://wa.me/"+WA_NR+"?text="+encodeURIComponent("Mijn matje-ontwerp"+(nm?" ("+nm+")":"")+":\n"+c);};
  $("sendF").addEventListener("submit",async e=>{e.preventDefault();const naam=$("sNaam").value.trim();if(!naam){say("Vul je naam in.",1);return;}
   const code=designCode();
