@@ -191,7 +191,7 @@ img,svg,canvas{-webkit-touch-callout:none;-webkit-user-drag:none}
 <div class="st" id="sSt" role="status"></div>
 <div id="sFb" hidden><p style="font-size:13px;color:#bbb;margin:0">Rechtstreeks versturen lukt niet met deze link. Kopieer de ontwerpcode en stuur ze zelf door (bv. via WhatsApp of mail):</p>
 <textarea id="sCode" rows="3" readonly style="width:100%"></textarea>
-<div class="btns" style="margin-top:8px"><button type="button" id="sCopy">Kopieer ontwerpcode</button><a id="sWa" href="#" target="_blank" rel="noopener" style="font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid #555;background:#1c1c20;color:#eee;text-decoration:none">Stuur via WhatsApp</a></div></div>
+<div class="btns" style="margin-top:8px"><button type="button" id="sCopy">Kopieer ontwerpcode</button></div></div>
 </form></div></div>
 <div class="ov" id="inzOv" hidden role="dialog" aria-modal="true" aria-labelledby="inzT"><div class="ovh"><b id="inzT">Ingezonden ontwerpen</b><div class="ovc"><span id="inzN"></span></div><button type="button" id="inzX">Sluiten</button></div><div class="ovb"><div class="inzw" id="inzL"></div></div></div>
 <main class="band">
@@ -1190,13 +1190,11 @@ const r2=v=>Math.round((v+1e-9)*100)/100;
  $("sendBtn").addEventListener("click",async()=>{sOv.hidden=false;$("sFb").hidden=true;say("");$("sGo").disabled=false;try{await mkPrev();}catch(e){}$("sNaam").focus();});
  $("sendX").addEventListener("click",()=>{sOv.hidden=true;});
  // ===== INSTELLINGEN (zelf invullen) =====
- // WhatsApp-nummer met landcode, zonder + of 0, bv. "32471234567". Leeg = klant kiest zelf het contact.
- const WA_NR="";
  // Formulierdienst (Web3Forms of Formspree). Web3Forms: url "https://api.web3forms.com/submit" + key = je access key. Formspree: url = je endpoint, key leeg.
  // E-mailadres (of de code van FormSubmit) waar ontwerpen MET bijlagen (afbeelding + bestand) naartoe gaan. Leeg = niet gebruiken.
  const FS_TO="";
  const FORM={url:"https://api.web3forms.com/submit",key:"37655fe9-fd91-4db3-87d9-b26b4e2e69e1"};
- const showFb=async()=>{const c=await designCodeA();$("sCode").value=c;$("sFb").hidden=false;const nm=$("sNaam").value.trim();$("sWa").href="https://wa.me/"+WA_NR+"?text="+encodeURIComponent("Mijn matje-ontwerp"+(nm?" ("+nm+")":"")+":\n"+c);};
+ const showFb=async()=>{const c=await designCodeA();$("sCode").value=c;$("sFb").hidden=false;};
  $("sendF").addEventListener("submit",async e=>{e.preventDefault();const naam=$("sNaam").value.trim();if(!naam){say("Vul je naam in.",1);return;}
   const code=await designCodeA();
   if((!db||!uid)&&FS_TO){$("sGo").disabled=true;say("Bezig met versturen…");
@@ -1210,12 +1208,11 @@ const r2=v=>Math.round((v+1e-9)*100)/100;
     say("Verstuurd! Bedankt, "+naam+".");return;}
    catch(err){console.error("FormSubmit mislukt:",err);say("Tweede poging…");}}
   if((!db||!uid)&&FORM.url){$("sGo").disabled=true;say("Bezig met versturen…");
-   const post=async c=>{const body={name:naam,email:$("sCont").value.trim()||undefined,subject:"Matje-ontwerp van "+naam,message:($("sMsg").value.trim()?$("sMsg").value.trim()+"\n\n":"")+"Ontwerpcode:\n"+c,contact:$("sCont").value.trim(),code:c};if(FORM.key)body.access_key=FORM.key;
-    const r=await fetch(FORM.url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("http "+r.status);};
-   try{let big=code;try{big=await designCodeA(600000,1600);}catch(e){}
-    try{await post(big);}catch(e1){if(big===code)throw e1;console.warn("Grote code geweigerd, kleinere versie:",e1);await post(code);}
+   const post=async(c,sig)=>{const body={name:naam,email:$("sCont").value.trim()||undefined,subject:"Matje-ontwerp van "+naam,message:($("sMsg").value.trim()?$("sMsg").value.trim()+"\n\n":"")+"Ontwerpcode:\n"+c,contact:$("sCont").value.trim(),code:c};if(FORM.key)body.access_key=FORM.key;
+    const r=await fetch(FORM.url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body),signal:sig});if(!r.ok)throw new Error("http "+r.status);};
+   try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);try{await post(code,ac.signal);}finally{clearTimeout(tm);}
     say("Verstuurd! Bedankt, "+naam+".");}
-   catch(err){say("Versturen mislukte. Gebruik de code hieronder.",1);$("sGo").disabled=false;showFb();}return;}
+   catch(err){console.error("Versturen mislukt:",err);const why=err&&err.name==="AbortError"?"te traag":(err&&/^http/.test(err.message||"")?"geweigerd, "+err.message:"geblokkeerd of geen verbinding");say("Versturen mislukte ("+why+"). Gebruik de code hieronder.",1);$("sGo").disabled=false;showFb();}return;}
   if(!db||!uid){say("Rechtstreeks versturen kan niet met deze link.",1);showFb();return;}
   $("sGo").disabled=true;say("Bezig met versturen…");
   try{await db.collection("inzendingen").doc(uid).set({uid,naam,contact:$("sCont").value.trim(),bericht:$("sMsg").value.trim(),ts:Date.now(),thumb,code,status:"nieuw"});say("Verstuurd! Bedankt, "+naam+".");}
