@@ -922,13 +922,13 @@ const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t))));
 const designCode=()=>"MATJE1:"+b64e(designObj());
 function smallImg(src,max,type,q){return new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext("2d").drawImage(im,0,0,c.width,c.height);r(c.toDataURL(type,q));};im.onerror=()=>r(null);im.src=src;});}
-async function designObjA(){const o=designObj();let max=700;
- const build=async m=>{const x={};if(S.logo&&S.logo!==DEFAULT_LOGO){const l=await smallImg(S.logo,Math.min(m,600),"image/png");if(l)x.logo=l;}
-  const ph=[];for(const p of S.photos||[]){if(p.el||!p.img)continue;const png=/^data:image\/(png|svg|webp|gif)/.test(p.img);const im=await smallImg(p.img,m,png?"image/png":"image/jpeg",.72);if(im)ph.push({...p,img:im});}
+async function designObjA(cap=200000,max0=700){const o=designObj();let max=max0;
+ const build=async m=>{const x={};if(S.logo&&S.logo!==DEFAULT_LOGO){const l=await smallImg(S.logo,Math.min(m,1200),"image/png");if(l)x.logo=l;}
+  const ph=[];for(const p of S.photos||[]){if(p.el||!p.img)continue;const png=/^data:image\/(png|svg|webp|gif)/.test(p.img);const im=await smallImg(p.img,m,png?"image/png":"image/jpeg",.8);if(im)ph.push({...p,img:im});}
   if(ph.length)x.photos=ph;return x;};
- let ex=await build(max);while(JSON.stringify(ex).length>200000&&max>200){max=Math.round(max*.7);ex=await build(max);}
+ let ex=await build(max);while(JSON.stringify(ex).length>cap&&max>200){max=Math.round(max*.7);ex=await build(max);}
  Object.assign(o.x,ex);return o;}
-const designCodeA=async()=>"MATJE1:"+b64e(await designObjA());
+const designCodeA=async(cap,max0)=>"MATJE1:"+b64e(await designObjA(cap,max0));
 function parseCode(t){t=String(t||"");const mm=t.match(/MATJE1:[A-Za-z0-9+\/=\s_-]+/);if(mm)t=mm[0];t=t.replace(/\s+/g,"");if(!t.startsWith("MATJE1:"))throw new Error("Dit is geen geldige ontwerpcode (hij begint met MATJE1:).");const o=b64d(t.slice(7));if(!o||!o.look||!o.look.c)throw new Error("De ontwerpcode is onvolledig.");return o;}
 function stateFromDesign(o,base){const T=lookToState(o.look,base);const x=o.x||{};for(const k of EXTRA_KEYS)if(x[k]!==undefined)T[k]=x[k];if(x.egg){T.egg={...base.egg,...x.egg,img:null};if(T.egg.sym==="handtekening")T.egg.sym="none";}
  if(x.logo)T.logo=x.logo;
@@ -1210,8 +1210,11 @@ const r2=v=>Math.round((v+1e-9)*100)/100;
     say("Verstuurd! Bedankt, "+naam+".");return;}
    catch(err){console.error("FormSubmit mislukt:",err);say("Tweede poging…");}}
   if((!db||!uid)&&FORM.url){$("sGo").disabled=true;say("Bezig met versturen…");
-   try{const body={name:naam,email:$("sCont").value.trim()||undefined,subject:"Matje-ontwerp van "+naam,message:($("sMsg").value.trim()?$("sMsg").value.trim()+"\n\n":"")+"Ontwerpcode:\n"+code,contact:$("sCont").value.trim(),code};if(FORM.key)body.access_key=FORM.key;
-    const r=await fetch(FORM.url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("http "+r.status);say("Verstuurd! Bedankt, "+naam+".");}
+   const post=async c=>{const body={name:naam,email:$("sCont").value.trim()||undefined,subject:"Matje-ontwerp van "+naam,message:($("sMsg").value.trim()?$("sMsg").value.trim()+"\n\n":"")+"Ontwerpcode:\n"+c,contact:$("sCont").value.trim(),code:c};if(FORM.key)body.access_key=FORM.key;
+    const r=await fetch(FORM.url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("http "+r.status);};
+   try{let big=code;try{big=await designCodeA(600000,1600);}catch(e){}
+    try{await post(big);}catch(e1){if(big===code)throw e1;console.warn("Grote code geweigerd, kleinere versie:",e1);await post(code);}
+    say("Verstuurd! Bedankt, "+naam+".");}
    catch(err){say("Versturen mislukte. Gebruik de code hieronder.",1);$("sGo").disabled=false;showFb();}return;}
   if(!db||!uid){say("Rechtstreeks versturen kan niet met deze link.",1);showFb();return;}
   $("sGo").disabled=true;say("Bezig met versturen…");
@@ -1255,5 +1258,6 @@ const r2=v=>Math.round((v+1e-9)*100)/100;
 document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.closest&&t.closest("img,svg,canvas,#matwrap,.ovb")&&!t.closest("input,textarea")){e.preventDefault();}});
 document.addEventListener("dragstart",function(e){var t=e.target;if(t&&t.tagName&&/^(IMG|svg|image)$/i.test(t.tagName))e.preventDefault();});
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2cd31ddb437448dbbc764a1957223369"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
