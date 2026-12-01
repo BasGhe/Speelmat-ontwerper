@@ -173,6 +173,7 @@ button.danger{background:#d6402a!important;color:#fff!important;border-color:#d6
 .pricebar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:10px 0 14px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card,transparent);font-size:15px}.pricebar>b{text-transform:uppercase;letter-spacing:.06em;font-size:12px;opacity:.7}
 #exportBox{display:none!important}
 .sendf{max-width:520px;width:100%;margin:0 auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px}.sendf label{font-size:13px;color:#bbb;display:flex;flex-direction:column;gap:4px}.sendf input,.sendf textarea{font:inherit;font-size:16px;padding:9px 11px;border-radius:8px;border:1px solid #555;background:#1c1c20;color:#eee}.sendf img{width:100%;height:auto;border-radius:6px}.sendf .btns button,.inzr .btns button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid #555;background:#1c1c20;color:#eee;cursor:pointer}.sendf .btns button.main{background:#e8c04a;border-color:#e8c04a;color:#111}.sendf .st{font-size:14px;color:#9fd8a8;min-height:1.4em}.sendf .st.err{color:#f0a0a0}.inzr{border:1px solid #333;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;max-width:640px;width:100%}.inzr img{width:100%;height:auto;border-radius:6px}.inzr small{color:#aaa}.inzw{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
+img,svg,canvas{-webkit-touch-callout:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -1250,5 +1251,9 @@ const r2=v=>Math.round((v+1e-9)*100)/100;
 }
 </script>
 
+<script>
+document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.closest&&t.closest("img,svg,canvas,#matwrap,.ovb")&&!t.closest("input,textarea")){e.preventDefault();}});
+document.addEventListener("dragstart",function(e){var t=e.target;if(t&&t.tagName&&/^(IMG|svg|image)$/i.test(t.tagName))e.preventDefault();});
+</script>
 </body>
 </html>
