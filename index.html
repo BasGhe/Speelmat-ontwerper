@@ -1187,15 +1187,12 @@ const r2=v=>Math.round((v+1e-9)*100)/100;
   if((!db||!uid)&&FS_TO){$("sGo").disabled=true;say("Bezig met versturen…");
    try{if(!pngURL)await mkPrev();
     const png=await toBlob(pngURL),nm=(naam.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"ontwerp");
-    const f=document.createElement("form");f.method="POST";f.action="https://formsubmit.co/"+FS_TO;f.enctype="multipart/form-data";f.target="fsFrame";f.style.display="none";
-    const add=(k,v)=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;f.appendChild(i);};
-    add("_subject","Matje-ontwerp van "+naam);add("_captcha","false");add("_template","table");add("naam",naam);add("contact",$("sCont").value.trim());add("boodschap",$("sMsg").value.trim());add("ontwerpcode",code);
-    const fi=(k,file)=>{const i=document.createElement("input");i.type="file";i.name=k;const dt=new DataTransfer();dt.items.add(file);i.files=dt.files;f.appendChild(i);};
-    fi("afbeelding",new File([png],nm+".png",{type:"image/png"}));fi("ontwerpcode_bestand",new File([code],nm+".txt",{type:"text/plain"}));
-    let fr=document.getElementById("fsFrame");if(!fr){fr=document.createElement("iframe");fr.name="fsFrame";fr.id="fsFrame";fr.style.display="none";document.body.appendChild(fr);}
-    document.body.appendChild(f);
-    await new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error("time")),25000);fr.onload=()=>{clearTimeout(t);ok();};f.submit();});
-    f.remove();say("Verstuurd! Bedankt, "+naam+".");}
+    const fd=new FormData();
+    fd.append("_subject","Matje-ontwerp van "+naam);fd.append("_captcha","false");fd.append("_template","table");fd.append("naam",naam);fd.append("contact",$("sCont").value.trim());fd.append("boodschap",$("sMsg").value.trim());fd.append("ontwerpcode",code);
+    fd.append("afbeelding",new File([png],nm+".png",{type:"image/png"}));fd.append("ontwerpcode_bestand",new File([code],nm+".txt",{type:"text/plain"}));
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+    try{await fetch("https://formsubmit.co/"+FS_TO,{method:"POST",body:fd,mode:"no-cors",signal:ac.signal});}finally{clearTimeout(tm);}
+    say("Verstuurd! Bedankt, "+naam+".");}
    catch(err){say("Versturen mislukte. Gebruik de code hieronder.",1);$("sGo").disabled=false;showFb();}return;}
   if((!db||!uid)&&FORM.url){$("sGo").disabled=true;say("Bezig met versturen…");
    try{const body={name:naam,email:$("sCont").value.trim()||undefined,subject:"Matje-ontwerp van "+naam,message:($("sMsg").value.trim()?$("sMsg").value.trim()+"\n\n":"")+"Ontwerpcode:\n"+code,contact:$("sCont").value.trim(),code};if(FORM.key)body.access_key=FORM.key;
