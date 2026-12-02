@@ -168,12 +168,31 @@ button.danger{background:#d6402a!important;color:#fff!important;border-color:#d6
 .themes button,.preset{position:relative}.fstar{position:absolute;top:6px;right:8px;font-size:20px;line-height:1;color:#fff;text-shadow:0 0 3px #000,0 0 6px #000;cursor:pointer;z-index:2;padding:0 2px}.preset .fstar{top:50%;transform:translateY(-50%);color:var(--ink);text-shadow:none;font-size:18px}.fstar.on{color:#FFC21A}.fstar:hover{transform:scale(1.15)}.preset .fstar:hover{transform:translateY(-50%) scale(1.15)}.gl small{color:#888;font-size:11px}.favov{padding:14px}.favov .gc{background:#1c1c20;border-color:#333;color:#eee}.favov .gl button{color:#eee}
 #ovFavName{width:220px;flex:none}
 
+h1{background:linear-gradient(100deg,#d6402a,#f08a24 60%,#f2b63a);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;max-width:100%}
+.hero2{display:flex;align-items:center;justify-content:flex-end;gap:12px;max-width:980px;margin:0 auto 10px;font-size:14px;color:var(--mute)}.hero2 .main,.ctaM .main{font-size:15px;padding:10px 20px;border-radius:999px;box-shadow:0 8px 20px -8px #d6402a}
+.stage{max-width:980px;margin-inline:auto;border-radius:16px;top:8px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.bar{max-width:980px;margin-inline:auto;justify-content:center;gap:8px 10px}.bar button{min-height:36px;padding:5px 12px;font-size:13px;border-radius:999px}.bar label{font-size:13px}.bar #info{flex-basis:100%;text-align:center;font-size:12px}
+.gnav{justify-content:center;margin-top:18px}
+.box{box-shadow:0 12px 28px -22px rgba(0,0,0,.35)}
+.ctaM{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:40px;padding:22px 26px;border-radius:18px;background:linear-gradient(110deg,#1d2a44,#2b3a5e);color:#fff}.ctaM div{display:flex;flex-direction:column}.ctaM b{font-size:20px}.ctaM span{opacity:.8;font-size:14px}
+@media(max-width:760px){.hero2{justify-content:stretch}.hero2 span{display:none}.hero2 .main,.ctaM .main{width:100%}.stage{top:0}}
+
 .infobar{margin:8px 0;padding:10px 14px;border-radius:10px;border:1px solid #4a8fd9;background:#e6f1fd;color:#10315a;font-size:14px;line-height:1.4}.ov .infobar{background:#10243f;color:#cfe3fb;border-color:#2f6aa8}
 .warnbar{margin:10px 0;padding:10px 14px;border-radius:10px;border:1px solid #d9a21b;background:#fff4d6;color:#3a2a00;font-size:14px;line-height:1.4}.warnbar b{text-transform:uppercase;letter-spacing:.05em;margin-right:6px}.ov .warnbar{background:#2b2410;color:#f3dfa0;border-color:#8a6d1a}
 .pricebar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:10px 0 14px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card,transparent);font-size:15px}.pricebar>b{text-transform:uppercase;letter-spacing:.06em;font-size:12px;opacity:.7}
 #exportBox{display:none!important}
 .sendf{max-width:520px;width:100%;margin:0 auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px}.sendf label{font-size:13px;color:#bbb;display:flex;flex-direction:column;gap:4px}.sendf input,.sendf textarea{font:inherit;font-size:16px;padding:9px 11px;border-radius:8px;border:1px solid #555;background:#1c1c20;color:#eee}.sendf img{width:100%;height:auto;border-radius:6px}.sendf .btns button,.inzr .btns button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid #555;background:#1c1c20;color:#eee;cursor:pointer}.sendf .btns button.main{background:#e8c04a;border-color:#e8c04a;color:#111}.sendf .st{font-size:14px;color:#9fd8a8;min-height:1.4em}.sendf .st.err{color:#f0a0a0}.inzr{border:1px solid #333;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;max-width:640px;width:100%}.inzr img{width:100%;height:auto;border-radius:6px}.inzr small{color:#aaa}.inzw{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
 img,svg,canvas{-webkit-touch-callout:none;-webkit-user-drag:none}
+
+.hero{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}.hero h1{margin:0}.hero h1 em{font-style:normal;background:linear-gradient(100deg,#d6402a,#f08a24 60%,#f2b63a);-webkit-background-clip:text;background-clip:text;color:transparent}.hero .sub{margin:6px 0 0}
+.sendTop,.cta .main{font-size:16px;padding:12px 22px;border-radius:999px;box-shadow:0 8px 20px -8px #d6402a}
+.facts{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;margin:0 0 16px}.fact{display:flex;align-items:baseline;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px;color:var(--mute)}.fact b{font-size:17px;color:var(--ink)}.fact.warn span{font-weight:500}.fact:not(.warn){flex-wrap:wrap}.fact b{white-space:nowrap}.fact.warn{display:block}.fact.warn b{margin-right:6px}.fact.warn{background:light-dark(#fff4d6,#2b2410);border-color:light-dark(#e3bd5a,#8a6d1a);color:light-dark(#4a3600,#f3dfa0);font-size:13px;line-height:1.35;align-items:flex-start}.fact.warn b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:inherit;white-space:nowrap}
+.stage{max-width:980px;margin-inline:auto;border-radius:16px;top:8px;background:light-dark(#e6e4dd,#0d0e10);box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.bar{max-width:980px;margin-inline:auto;justify-content:center;gap:8px 10px}.bar button{min-height:36px;padding:5px 12px;font-size:13px;border-radius:999px}.bar label{font-size:13px}.bar #info{flex-basis:100%;text-align:center;font-size:12px}
+.gnav{justify-content:center;margin-top:18px}
+.box{box-shadow:0 12px 28px -22px rgba(0,0,0,.35)}
+.cta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:40px;padding:22px 26px;border-radius:18px;background:linear-gradient(110deg,#1d2a44,#2b3a5e);color:#fff}.cta div{display:flex;flex-direction:column}.cta b{font-size:20px}.cta span{opacity:.8;font-size:14px}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.fact.warn{grid-column:1/-1}.sendTop{width:100%}.cta .main{width:100%}.stage{top:0}}
 </style>
 </head>
 <body>
@@ -183,7 +202,7 @@ img,svg,canvas{-webkit-touch-callout:none;-webkit-user-drag:none}
 <div class="ovb"><form class="sendf" id="sendF" autocomplete="off">
 <img id="sendPrev" alt="Voorbeeld van je ontwerp">
 <label>Je naam (verplicht)<input id="sNaam" maxlength="60" required></label>
-<label>Contact (e-mail of gsm, optioneel)<input id="sCont" maxlength="80"></label>
+<input id="sCont" type="hidden">
 <label>Boodschap (optioneel)<textarea id="sMsg" rows="3" maxlength="500"></textarea></label>
 <p class="infobar" style="margin:0"><b>Afbeeldingen:</b> Stuur je logo en foto’s ook in originele kwaliteit apart door naar <b>basgheysens@gmail.com</b>. Het logo en de foto’s in dit ontwerp zijn verkleind en niet bruikbaar voor het drukwerk.</p>
 <p class="warnbar" style="margin:0"><b>Let op:</b> het resultaat van dit product is niet hetzelfde als het originele matje. Het heeft niet precies dezelfde kwaliteit.</p>
@@ -195,10 +214,8 @@ img,svg,canvas{-webkit-touch-callout:none;-webkit-user-drag:none}
 </form></div></div>
 <div class="ov" id="inzOv" hidden role="dialog" aria-modal="true" aria-labelledby="inzT"><div class="ovh"><b id="inzT">Ingezonden ontwerpen</b><div class="ovc"><span id="inzN"></span></div><button type="button" id="inzX">Sluiten</button></div><div class="ovb"><div class="inzw" id="inzL"></div></div></div>
 <main class="band">
-  <h1>Ontwerp je eigen speelmat</h1>
-  <p class="sub">120 × 40 cm, de velden liggen vast volgens het schema. Kies een thema of eigen kleuren, werk het bij en verstuur je ontwerp met de knop “Verstuur mijn ontwerp”.</p>
-  <div class="warnbar" role="note"><b>Let op:</b> het resultaat van dit product is niet hetzelfde als het originele matje. Het heeft niet precies dezelfde kwaliteit.</div>
-  <div class="pricebar" role="note"><b>Prijzen</b><span>1 matje: <b>€ 12,50</b></span><span>2 dezelfde matjes: <b>€ 16,50</b> samen</span></div>
+  <header class="hero"><div class="heroT"><h1>Ontwerp je eigen <em>speelmat</em></h1><p class="sub">120 × 40 cm. Kies een thema, pas het aan en verstuur je ontwerp.</p></div><button type="button" class="main sendTop" data-send>Verstuur mijn ontwerp &rarr;</button></header>
+  <div class="facts" role="note"><div class="fact"><b>&euro; 12,50</b><span>1 matje</span></div><div class="fact"><b>&euro; 16,50</b><span>2 dezelfde matjes</span></div><div class="fact warn"><b>Let op</b><span>het resultaat van dit product is niet hetzelfde als het originele matje. Het heeft niet precies dezelfde kwaliteit.</span></div></div>
   <div class="stage"><div id="matwrap"></div></div>
   <div class="bar">
     <label><input type="checkbox" id="dims"> Maten tonen</label>
@@ -208,7 +225,7 @@ img,svg,canvas{-webkit-touch-callout:none;-webkit-user-drag:none}
     <button id="resetAll" title="Zet het hele ontwerp terug naar de standaard">Alles resetten</button>
     <button id="foldAll">Alles inklappen</button>
     <span id="info"></span>
-    <button type="button" class="main" id="sendBtn">Verstuur mijn ontwerp</button>
+    <button type="button" class="main" id="sendBtn" hidden>Verstuur mijn ontwerp</button>
   </div>
   <div class="msg" id="msg" role="status"></div>
   <nav class="gnav" aria-label="Onderdelen"><a href="#g1">1 Start</a><a href="#g2">2 Ontwerp</a><a href="#g3">3 Bekijken</a></nav>
@@ -383,6 +400,7 @@ img,svg,canvas{-webkit-touch-callout:none;-webkit-user-drag:none}
       <div class="btns" style="margin-top:8px"><button id="exJson">Ontwerp als bestand</button><label class="note" style="align-self:center">Openen: <input type="file" id="jsonFile" accept="application/json,.json"></label></div>
     </section>
   </div>
+<section class="cta"><div><b>Klaar met ontwerpen?</b><span>Controleer je matje nog een keer en verstuur het.</span></div><button type="button" class="main" data-send>Verstuur mijn ontwerp &rarr;</button></section>
 </main>
 <script>
 {
@@ -1311,10 +1329,12 @@ const r2=v=>Math.round((v+1e-9)*100)/100;
 }
 </script>
 
+<script>document.querySelectorAll("[data-pdf]").forEach(function(b){b.addEventListener("click",function(){var e=document.getElementById("exPdf");if(e)e.click();});});</script>
 <script>
 document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.closest&&t.closest("img,svg,canvas,#matwrap,.ovb")&&!t.closest("input,textarea")){e.preventDefault();}});
 document.addEventListener("dragstart",function(e){var t=e.target;if(t&&t.tagName&&/^(IMG|svg|image)$/i.test(t.tagName))e.preventDefault();});
 </script>
+<script>document.querySelectorAll("[data-send]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("sendBtn").click();});});</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2cd31ddb437448dbbc764a1957223369"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
